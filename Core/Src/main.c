@@ -67,7 +67,7 @@ void handle_wifi_command(void)
         // 收到数据就设置PA8为高电平
         HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
         // 清空缓冲区
-        clear_wifi_total_data();
+        // clear_wifi_total_data();
     }
 }
 
@@ -114,7 +114,6 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   wifi_ap_init();
-  HAL_UART_Receive_IT(&huart1, &wifi_data, 1);
   /* USER CODE END 2 */
 
   /* Infinite loop */

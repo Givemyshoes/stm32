@@ -30,17 +30,14 @@ Section Cross References
     main.o(i.SystemClock_Config) refers to stm32f1xx_hal_rcc.o(i.HAL_RCC_OscConfig) for HAL_RCC_OscConfig
     main.o(i.SystemClock_Config) refers to stm32f1xx_hal_rcc.o(i.HAL_RCC_ClockConfig) for HAL_RCC_ClockConfig
     main.o(i.handle_wifi_command) refers to stm32f1xx_hal_gpio.o(i.HAL_GPIO_WritePin) for HAL_GPIO_WritePin
-    main.o(i.handle_wifi_command) refers to wifi.o(i.clear_wifi_total_data) for clear_wifi_total_data
     main.o(i.handle_wifi_command) refers to wifi.o(.data) for wifi_data_received
     main.o(i.main) refers to stm32f1xx_hal.o(i.HAL_Init) for HAL_Init
     main.o(i.main) refers to main.o(i.SystemClock_Config) for SystemClock_Config
     main.o(i.main) refers to main.o(i.MX_GPIO_Init) for MX_GPIO_Init
     main.o(i.main) refers to stm32f1xx_hal_uart.o(i.HAL_UART_Init) for HAL_UART_Init
     main.o(i.main) refers to wifi.o(i.wifi_ap_init) for wifi_ap_init
-    main.o(i.main) refers to stm32f1xx_hal_uart.o(i.HAL_UART_Receive_IT) for HAL_UART_Receive_IT
     main.o(i.main) refers to main.o(i.handle_wifi_command) for handle_wifi_command
     main.o(i.main) refers to main.o(.bss) for .bss
-    main.o(i.main) refers to wifi.o(.data) for wifi_data
     main.o(i.test_led) refers to stm32f1xx_hal_gpio.o(i.HAL_GPIO_WritePin) for HAL_GPIO_WritePin
     main.o(i.test_led) refers to stm32f1xx_hal.o(i.HAL_Delay) for HAL_Delay
     stm32f1xx_it.o(i.SysTick_Handler) refers to stm32f1xx_hal.o(i.HAL_IncTick) for HAL_IncTick
@@ -231,7 +228,9 @@ Section Cross References
     wifi.o(i.clear_wifi_total_data) refers to wifi.o(.bss) for .bss
     wifi.o(i.wifi_ap_init) refers to stm32f1xx_hal.o(i.HAL_Delay) for HAL_Delay
     wifi.o(i.wifi_ap_init) refers to stm32f1xx_hal_uart.o(i.HAL_UART_Transmit) for HAL_UART_Transmit
+    wifi.o(i.wifi_ap_init) refers to stm32f1xx_hal_uart.o(i.HAL_UART_Receive_IT) for HAL_UART_Receive_IT
     wifi.o(i.wifi_ap_init) refers to main.o(.bss) for huart1
+    wifi.o(i.wifi_ap_init) refers to wifi.o(.data) for .data
     wifi.o(i.wifi_send_data) refers to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     wifi.o(i.wifi_send_data) refers to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     wifi.o(i.wifi_send_data) refers to _printf_dec.o(.text) for _printf_int_dec
@@ -242,7 +241,9 @@ Section Cross References
     wifi.o(i.wifi_send_data) refers to main.o(.bss) for huart1
     wifi.o(i.wifi_sta_init) refers to stm32f1xx_hal.o(i.HAL_Delay) for HAL_Delay
     wifi.o(i.wifi_sta_init) refers to stm32f1xx_hal_uart.o(i.HAL_UART_Transmit) for HAL_UART_Transmit
+    wifi.o(i.wifi_sta_init) refers to stm32f1xx_hal_uart.o(i.HAL_UART_Receive_IT) for HAL_UART_Receive_IT
     wifi.o(i.wifi_sta_init) refers to main.o(.bss) for huart1
+    wifi.o(i.wifi_sta_init) refers to wifi.o(.data) for .data
     __2sprintf.o(.text) refers to _printf_char_common.o(.text) for _printf_char_common
     __2sprintf.o(.text) refers to _sputc.o(.text) for _sputc
     noretval__2sprintf.o(.text) refers to _printf_char_common.o(.text) for _printf_char_common
@@ -605,10 +606,11 @@ Removing Unused input sections from the image.
     Removing wifi.o(.rev16_text), (4 bytes).
     Removing wifi.o(.revsh_text), (4 bytes).
     Removing wifi.o(.rrx_text), (6 bytes).
+    Removing wifi.o(i.clear_wifi_total_data), (32 bytes).
     Removing wifi.o(i.wifi_send_data), (96 bytes).
-    Removing wifi.o(i.wifi_sta_init), (188 bytes).
+    Removing wifi.o(i.wifi_sta_init), (200 bytes).
 
-235 unused section(s) (total 10844 bytes) removed from the image.
+236 unused section(s) (total 10888 bytes) removed from the image.
 
 ==============================================================================
 
@@ -636,71 +638,71 @@ Image Symbol Table
     ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c 0x00000000   Number         0  stm32f1xx_hal_tim.o ABSOLUTE
     ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c 0x00000000   Number         0  stm32f1xx_hal_tim_ex.o ABSOLUTE
     ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c 0x00000000   Number         0  stm32f1xx_hal_uart.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
-    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
+    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
     ../clib/angel/scatter.s                  0x00000000   Number         0  __scatter.o ABSOLUTE
     ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
     ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
     ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
     ../clib/longlong.s                       0x00000000   Number         0  llushr.o ABSOLUTE
     ../clib/memcpset.s                       0x00000000   Number         0  rt_memclr_w.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_dec.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _sputc.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  noretval__2sprintf.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __2sprintf.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf_nopercent.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_char_common.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_intcommon.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf_flags.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss_wp.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf_ss_wp.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_wp.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_wp.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _sputc.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_ss.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_nopercent.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __2sprintf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  noretval__2sprintf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_wp.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss_wp.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_char_common.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_ss_wp.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_dec.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_intcommon.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf.o ABSOLUTE
     ../clib/printf_percent.s                 0x00000000   Number         0  _printf_percent.o ABSOLUTE
     ../clib/printf_percent.s                 0x00000000   Number         0  _printf_d.o ABSOLUTE
     ../clib/printf_percent.s                 0x00000000   Number         0  _printf_percent_end.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
     ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
     ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
     ../clib/string.c                         0x00000000   Number         0  strlen.o ABSOLUTE
@@ -841,15 +843,14 @@ Image Symbol Table
     i.UsageFault_Handler                     0x08001360   Section        0  stm32f1xx_it.o(i.UsageFault_Handler)
     i.__NVIC_SetPriority                     0x08001362   Section        0  stm32f1xx_hal_cortex.o(i.__NVIC_SetPriority)
     __NVIC_SetPriority                       0x08001363   Thumb Code    32  stm32f1xx_hal_cortex.o(i.__NVIC_SetPriority)
-    i.clear_wifi_total_data                  0x08001384   Section        0  wifi.o(i.clear_wifi_total_data)
-    i.handle_wifi_command                    0x080013a4   Section        0  main.o(i.handle_wifi_command)
-    i.main                                   0x080013cc   Section        0  main.o(i.main)
-    i.wifi_ap_init                           0x08001420   Section        0  wifi.o(i.wifi_ap_init)
-    .constdata                               0x080014f8   Section       18  stm32f1xx_hal_rcc.o(.constdata)
-    aPredivFactorTable                       0x080014f8   Data           2  stm32f1xx_hal_rcc.o(.constdata)
-    aPLLMULFactorTable                       0x080014fa   Data          16  stm32f1xx_hal_rcc.o(.constdata)
-    .constdata                               0x0800150a   Section       16  system_stm32f1xx.o(.constdata)
-    .constdata                               0x0800151a   Section        8  system_stm32f1xx.o(.constdata)
+    i.handle_wifi_command                    0x08001384   Section        0  main.o(i.handle_wifi_command)
+    i.main                                   0x080013a0   Section        0  main.o(i.main)
+    i.wifi_ap_init                           0x080013e8   Section        0  wifi.o(i.wifi_ap_init)
+    .constdata                               0x080014d0   Section       18  stm32f1xx_hal_rcc.o(.constdata)
+    aPredivFactorTable                       0x080014d0   Data           2  stm32f1xx_hal_rcc.o(.constdata)
+    aPLLMULFactorTable                       0x080014d2   Data          16  stm32f1xx_hal_rcc.o(.constdata)
+    .constdata                               0x080014e2   Section       16  system_stm32f1xx.o(.constdata)
+    .constdata                               0x080014f2   Section        8  system_stm32f1xx.o(.constdata)
     .data                                    0x20000000   Section       12  stm32f1xx_hal.o(.data)
     .data                                    0x2000000c   Section        4  system_stm32f1xx.o(.data)
     .data                                    0x20000010   Section        4  wifi.o(.data)
@@ -1053,14 +1054,13 @@ Image Symbol Table
     UART_Start_Receive_IT                    0x080012ad   Thumb Code    54  stm32f1xx_hal_uart.o(i.UART_Start_Receive_IT)
     USART1_IRQHandler                        0x08001355   Thumb Code     6  stm32f1xx_it.o(i.USART1_IRQHandler)
     UsageFault_Handler                       0x08001361   Thumb Code     2  stm32f1xx_it.o(i.UsageFault_Handler)
-    clear_wifi_total_data                    0x08001385   Thumb Code    22  wifi.o(i.clear_wifi_total_data)
-    handle_wifi_command                      0x080013a5   Thumb Code    30  main.o(i.handle_wifi_command)
-    main                                     0x080013cd   Thumb Code    70  main.o(i.main)
-    wifi_ap_init                             0x08001421   Thumb Code   108  wifi.o(i.wifi_ap_init)
-    AHBPrescTable                            0x0800150a   Data          16  system_stm32f1xx.o(.constdata)
-    APBPrescTable                            0x0800151a   Data           8  system_stm32f1xx.o(.constdata)
-    Region$$Table$$Base                      0x08001524   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08001544   Number         0  anon$$obj.o(Region$$Table)
+    handle_wifi_command                      0x08001385   Thumb Code    20  main.o(i.handle_wifi_command)
+    main                                     0x080013a1   Thumb Code    62  main.o(i.main)
+    wifi_ap_init                             0x080013e9   Thumb Code   118  wifi.o(i.wifi_ap_init)
+    AHBPrescTable                            0x080014e2   Data          16  system_stm32f1xx.o(.constdata)
+    APBPrescTable                            0x080014f2   Data           8  system_stm32f1xx.o(.constdata)
+    Region$$Table$$Base                      0x080014fc   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x0800151c   Number         0  anon$$obj.o(Region$$Table)
     uwTickFreq                               0x20000000   Data           1  stm32f1xx_hal.o(.data)
     uwTickPrio                               0x20000004   Data           4  stm32f1xx_hal.o(.data)
     uwTick                                   0x20000008   Data           4  stm32f1xx_hal.o(.data)
@@ -1081,9 +1081,9 @@ Memory Map of the image
 
   Image Entry point : 0x080000ed
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00001558, Max: 0x00010000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00001530, Max: 0x00010000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00001544, Max: 0x00010000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x0000151c, Max: 0x00010000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -1195,29 +1195,28 @@ Memory Map of the image
     0x08001360   0x08001360   0x00000002   Code   RO          169    i.UsageFault_Handler  stm32f1xx_it.o
     0x08001362   0x08001362   0x00000020   Code   RO         1206    i.__NVIC_SetPriority  stm32f1xx_hal_cortex.o
     0x08001382   0x08001382   0x00000002   PAD
-    0x08001384   0x08001384   0x00000020   Code   RO         1774    i.clear_wifi_total_data  wifi.o
-    0x080013a4   0x080013a4   0x00000028   Code   RO           16    i.handle_wifi_command  main.o
-    0x080013cc   0x080013cc   0x00000054   Code   RO           17    i.main              main.o
-    0x08001420   0x08001420   0x000000d8   Code   RO         1775    i.wifi_ap_init      wifi.o
-    0x080014f8   0x080014f8   0x00000012   Data   RO          904    .constdata          stm32f1xx_hal_rcc.o
-    0x0800150a   0x0800150a   0x00000010   Data   RO         1695    .constdata          system_stm32f1xx.o
-    0x0800151a   0x0800151a   0x00000008   Data   RO         1696    .constdata          system_stm32f1xx.o
-    0x08001522   0x08001522   0x00000002   PAD
-    0x08001524   0x08001524   0x00000020   Data   RO         2035    Region$$Table       anon$$obj.o
+    0x08001384   0x08001384   0x0000001c   Code   RO           16    i.handle_wifi_command  main.o
+    0x080013a0   0x080013a0   0x00000048   Code   RO           17    i.main              main.o
+    0x080013e8   0x080013e8   0x000000e8   Code   RO         1775    i.wifi_ap_init      wifi.o
+    0x080014d0   0x080014d0   0x00000012   Data   RO          904    .constdata          stm32f1xx_hal_rcc.o
+    0x080014e2   0x080014e2   0x00000010   Data   RO         1695    .constdata          system_stm32f1xx.o
+    0x080014f2   0x080014f2   0x00000008   Data   RO         1696    .constdata          system_stm32f1xx.o
+    0x080014fa   0x080014fa   0x00000002   PAD
+    0x080014fc   0x080014fc   0x00000020   Data   RO         2035    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08001544, Size: 0x000007c0, Max: 0x00005000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x0800151c, Size: 0x000007c0, Max: 0x00005000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08001544   0x0000000c   Data   RW          741    .data               stm32f1xx_hal.o
-    0x2000000c   0x08001550   0x00000004   Data   RW         1697    .data               system_stm32f1xx.o
-    0x20000010   0x08001554   0x00000004   Data   RW         1779    .data               wifi.o
+    0x20000000   0x0800151c   0x0000000c   Data   RW          741    .data               stm32f1xx_hal.o
+    0x2000000c   0x08001528   0x00000004   Data   RW         1697    .data               system_stm32f1xx.o
+    0x20000010   0x0800152c   0x00000004   Data   RW         1779    .data               wifi.o
     0x20000014        -       0x00000048   Zero   RW           19    .bss                main.o
     0x2000005c        -       0x000000ff   Zero   RW         1778    .bss                wifi.o
-    0x2000015b   0x08001558   0x00000001   PAD
+    0x2000015b   0x08001530   0x00000001   PAD
     0x2000015c        -       0x00000060   Zero   RW         1907    .bss                c_w.l(libspace.o)
-    0x200001bc   0x08001558   0x00000004   PAD
+    0x200001bc   0x08001530   0x00000004   PAD
     0x200001c0        -       0x00000200   Zero   RW            2    HEAP                startup_stm32f103xb.o
     0x200003c0        -       0x00000400   Zero   RW            1    STACK               startup_stm32f103xb.o
 
@@ -1229,7 +1228,7 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Object Name
 
-       344         38          0          0         72     396029   main.o
+       320         32          0          0         72     395961   main.o
         64         26        236          0       1536        784   startup_stm32f103xb.o
        164         28          0         12          0       5685   stm32f1xx_hal.o
        172         14          0          0          0      28158   stm32f1xx_hal_cortex.o
@@ -1240,10 +1239,10 @@ Image component sizes
       1554         10          0          0          0      10584   stm32f1xx_hal_uart.o
         32          6          0          0          0       4034   stm32f1xx_it.o
          2          0         24          4          0       1035   system_stm32f1xx.o
-       316        136          0          4        255       2116   wifi.o
+       300        132          0          4        255       1644   wifi.o
 
     ----------------------------------------------------------------------
-      4778        400        312         20       1864     459353   Object Totals
+      4738        390        312         20       1864     458813   Object Totals
          0          0         32          0          0          0   (incl. Generated)
          6          0          2          0          1          0   (incl. Padding)
 
@@ -1293,15 +1292,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      5132        416        312         20       1964     457361   Grand Totals
-      5132        416        312         20       1964     457361   ELF Image Totals
-      5132        416        312         20          0          0   ROM Totals
+      5092        406        312         20       1964     456873   Grand Totals
+      5092        406        312         20       1964     456873   ELF Image Totals
+      5092        406        312         20          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 5444 (   5.32kB)
+    Total RO  Size (Code + RO Data)                 5404 (   5.28kB)
     Total RW  Size (RW Data + ZI Data)              1984 (   1.94kB)
-    Total ROM Size (Code + RO Data + RW Data)       5464 (   5.34kB)
+    Total ROM Size (Code + RO Data + RW Data)       5424 (   5.30kB)
 
 ==============================================================================
 

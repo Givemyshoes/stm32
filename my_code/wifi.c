@@ -23,6 +23,8 @@ void wifi_ap_init(void)
     HAL_UART_Transmit(&huart1, (uint8_t*)"AT+CIPSERVER=1,8080\r\n",
                       strlen("AT+CIPSERVER=1,8080\r\n"), 1000);
     HAL_Delay(1000);
+    
+    HAL_UART_Receive_IT(&huart1, &wifi_data, 1);
 }
 
 void wifi_sta_init(void)
@@ -37,6 +39,8 @@ void wifi_sta_init(void)
     HAL_Delay(3000);
     HAL_UART_Transmit(&huart1, (uint8_t*)"AT+CIPMUX=1\r\n", strlen("AT+CIPMUX=1\r\n"), 1000);
     HAL_Delay(1000);
+
+    HAL_UART_Receive_IT(&huart1, &wifi_data, 1);
 }
 
 uint8_t wifi_data = 0;
