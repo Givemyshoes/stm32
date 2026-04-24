@@ -1,0 +1,26 @@
+--cpu Cortex-M3
+"wifi_mode\startup_stm32f103xb.o"
+"wifi_mode\main.o"
+"wifi_mode\stm32f1xx_it.o"
+"wifi_mode\stm32f1xx_hal_msp.o"
+"wifi_mode\stm32f1xx_hal_gpio_ex.o"
+"wifi_mode\stm32f1xx_hal_tim.o"
+"wifi_mode\stm32f1xx_hal_tim_ex.o"
+"wifi_mode\stm32f1xx_hal_uart.o"
+"wifi_mode\stm32f1xx_hal.o"
+"wifi_mode\stm32f1xx_hal_rcc.o"
+"wifi_mode\stm32f1xx_hal_rcc_ex.o"
+"wifi_mode\stm32f1xx_hal_gpio.o"
+"wifi_mode\stm32f1xx_hal_dma.o"
+"wifi_mode\stm32f1xx_hal_cortex.o"
+"wifi_mode\stm32f1xx_hal_pwr.o"
+"wifi_mode\stm32f1xx_hal_flash.o"
+"wifi_mode\stm32f1xx_hal_flash_ex.o"
+"wifi_mode\stm32f1xx_hal_exti.o"
+"wifi_mode\system_stm32f1xx.o"
+"wifi_mode\command_lib.o"
+"wifi_mode\wifi.o"
+--strict --scatter "WIFI_MODE\WIFI_MODE.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "WIFI_MODE.map" -o WIFI_MODE\WIFI_MODE.axf
