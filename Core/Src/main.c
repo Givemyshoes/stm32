@@ -58,16 +58,42 @@ static void MX_USART1_UART_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
+// char* command = (char*) wifi_total_data;
 // 收到WiFi数据后设置PA8为高电平
 void handle_wifi_command(void)
 {
-    // 检查是否收到数据（通过中断标志）
-    if(wifi_data_received == 1)
+    match_real_command();
+
+    char* command = (char*) real_wifi_total_data;
+
+    if(strcmp(command,"1") == 0)
     {
-        // 收到数据就设置PA8为高电平
-        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, GPIO_PIN_SET);
-        // 清空缓冲区
-        // clear_wifi_total_data();
+        __HAL_UART_DISABLE_IT(&huart1, UART_IT_RXNE);
+
+        HAL_GPIO_WritePin(GPIOA,GPIO_PIN_8,GPIO_PIN_RESET);
+        HAL_Delay(10000);
+        HAL_GPIO_WritePin(GPIOA,GPIO_PIN_8,GPIO_PIN_SET);
+        HAL_Delay(10000);
+        HAL_UART_Transmit(&huart1,command,strlen(command),100);
+
+        __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);
+
+        clear_real_wifi_total_data();
+        clear_wifi_total_data();
+    }
+
+    else if(wifi_data_received == 1)
+    {
+        __HAL_UART_DISABLE_IT(&huart1, UART_IT_RXNE);
+
+        static GPIO_PinState led_state = GPIO_PIN_RESET;
+        led_state = !led_state;
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, led_state);
+
+        __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);
+
+        clear_wifi_total_data();
+        clear_real_wifi_total_data();
     }
 }
 

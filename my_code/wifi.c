@@ -23,7 +23,12 @@ void wifi_ap_init(void)
     HAL_UART_Transmit(&huart1, (uint8_t*)"AT+CIPSERVER=1,8080\r\n",
                       strlen("AT+CIPSERVER=1,8080\r\n"), 1000);
     HAL_Delay(1000);
-    
+
+    // 使能NVIC中的USART1中断
+    HAL_NVIC_EnableIRQ(USART1_IRQn);
+    // 使能USART RXNE中断
+    __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);
+    // 启动中断接收
     HAL_UART_Receive_IT(&huart1, &wifi_data, 1);
 }
 
@@ -40,6 +45,11 @@ void wifi_sta_init(void)
     HAL_UART_Transmit(&huart1, (uint8_t*)"AT+CIPMUX=1\r\n", strlen("AT+CIPMUX=1\r\n"), 1000);
     HAL_Delay(1000);
 
+    // 使能NVIC中的USART1中断
+    HAL_NVIC_EnableIRQ(USART1_IRQn);        /*超级重要下面这三个设置*/ 
+    // 使能USART RXNE中断
+    __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);
+    // 启动中断接收
     HAL_UART_Receive_IT(&huart1, &wifi_data, 1);
 }
 
@@ -63,19 +73,18 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     if(huart->Instance == USART1)
     {
-        // 将接收到的数据存入缓冲区
-        wifi_total_data[wifi_total_data_len++] = wifi_data;
+        // 测试用：翻转PA8状态，确认回调函数是否被调用
+        static GPIO_PinState led_state = GPIO_PIN_RESET;
+        led_state = !led_state;
+        HAL_GPIO_WritePin(GPIOA, GPIO_PIN_8, led_state);
 
-        // 标记收到数据
+        // 正常处理
+        wifi_total_data[wifi_total_data_len++] = wifi_data;
         wifi_data_received = 1;
 
-        // 检查缓冲区是否溢出
         if(wifi_total_data_len >= 255)
-        {
             wifi_total_data_len = 0;
-        }
 
-        // 继续接收下一个字节
         HAL_UART_Receive_IT(&huart1, &wifi_data, 1);
     }
 }
@@ -90,4 +99,34 @@ void wifi_send_data(uint8_t* data, uint16_t len)
 
     HAL_UART_Transmit(&huart1, data, len, 1000);
     HAL_Delay(300);
+}
+
+uint8_t real_wifi_total_data[255] = {0};
+volatile uint8_t real_wifi_total_data_len = 0;
+
+void match_real_command(void)
+{
+    int j = 0;
+    for (int i = 0; i <= wifi_total_data_len; i++)
+    {
+        if (wifi_total_data[i] == ':')
+        {
+            j = i + 1;
+        }
+    }
+
+    for (int i = j; i < wifi_total_data_len; i++)
+    {
+        real_wifi_total_data[i - j] = wifi_total_data[i];
+    }
+
+}
+
+void clear_real_wifi_total_data(void)
+{
+    real_wifi_total_data_len = 0;
+    for (int i = 0; i < 255; i++)
+    {
+        real_wifi_total_data[i] = 0;
+    }
 }
